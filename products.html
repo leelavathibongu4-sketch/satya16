@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Workstations — Satya Computers</title>
+    <meta name="description"
+        content="Browse 50+ refurbished premium laptops — Dell, HP, Lenovo, MacBook at unbeatable prices from Satya Computers Hyderabad." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="products.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="transitions.css" />
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="progress-bar" id="progressBar"></div>
+
+
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="index.html" class="site-logo">
+                <img src="images/logo.jpg" alt="Satya Computers Logo" />
+                <div class="logo-text"><span>SATYA</span><span>COMPUTERS</span></div>
+            </a>
+            <nav class="site-nav" id="siteNav">
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-house-chimney icon-jump"></i>Home
+                </a>
+                <a href="showcase.html" class="nav-link">
+                    <i class="fa-solid fa-star icon-jump"></i>Showcase
+                </a>
+                <a href="products.html" class="nav-link active">
+                    <i class="fa-solid fa-microchip icon-jump"></i>Products
+                </a>
+                <a href="solutions.html" class="nav-link">
+                    <i class="fa-solid fa-gears icon-jump"></i>Solutions
+                </a>
+                <a href="about.html" class="nav-link">
+                    <i class="fa-solid fa-users icon-jump"></i>About
+                </a>
+                <a href="contact.html" class="nav-link">
+                    <i class="fa-solid fa-envelope icon-jump"></i>Contact
+                </a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" title="Account">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                </button>
+                <a href="cart.html" class="icon-btn" title="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="products-page-hero">
+        <div class="products-hero-inner">
+            <div class="page-hero-overline">Our Inventory</div>
+            <h1 class="page-hero-title">ALL <span>WORKSTATIONS</span></h1>
+            <div class="page-hero-line"></div>
+            <p class="page-hero-desc">Browse our curated selection of high-performance refurbished
+                laptops.<br>Uncompromising quality at unbeatable prices.</p>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrapper">
+        <div class="search-bar">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search laptops by name, brand, processor, specs..." />
+        </div>
+    </div>
+
+    <!-- Layout -->
+    <div class="products-layout">
+        <!-- Sidebar -->
+        <aside class="configurator">
+            <div class="config-header">
+                <h3>CONFIGURATOR</h3>
+                <div class="config-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="config-section">
+                <h4>SELECT BRAND</h4>
+                <label class="filter-option">
+                    <div><span class="filter-label">Dell</span></div>
+                    <input type="checkbox" class="filter-toggle" data-brand="Dell" checked />
+                </label>
+                <label class="filter-option">
+                    <div><span class="filter-label">HP</span></div>
+                    <input type="checkbox" class="filter-toggle" data-brand="HP" checked />
+                </label>
+                <label class="filter-option">
+                    <div><span class="filter-label">Lenovo</span></div>
+                    <input type="checkbox" class="filter-toggle" data-brand="Lenovo" checked />
+                </label>
+                <label class="filter-option">
+                    <div><span class="filter-label">Apple / MacBook</span></div>
+                    <input type="checkbox" class="filter-toggle" data-brand="Apple" checked />
+                </label>
+            </div>
+            <div class="config-section">
+                <h4>PRICE RANGE</h4>
+                <div class="price-range">
+                    <div class="range-labels">
+                        <span id="priceMin">₹10,000</span>
+                        <span id="priceMax">₹75,000</span>
+                    </div>
+                    <input type="range" class="price-slider" id="maxPriceSlider" min="10000" max="75000" value="75000"
+                        step="1000" />
+                </div>
+            </div>
+            <div class="config-section">
+                <h4>AVAILABILITY</h4>
+                <label class="filter-option">
+                    <div><span class="filter-label">In Stock</span><span class="filter-count">50+</span></div>
+                    <input type="checkbox" class="filter-toggle" checked disabled />
+                </label>
+            </div>
+            <div class="config-section">
+                <button class="btn-primary" style="width:100%;justify-content:center;" onclick="resetFilters()">
+                    <span>RESET FILTERS</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Products Content -->
+        <main class="products-content">
+            <div class="content-header">
+                <div class="found-count">Found <span id="foundCount">0</span> modules</div>
+                <div class="sort-select">
+                    <label>ORDER BY:</label>
+                    <select id="sortSelect">
+                        <option value="featured">RANK: FEATURED</option>
+                        <option value="price-asc">PRICE: LOW TO HIGH</option>
+                        <option value="price-desc">PRICE: HIGH TO LOW</option>
+                        <option value="name-asc">NAME: A-Z</option>
+                    </select>
+                </div>
+            </div>
+            <div class="all-products-grid" id="productsGrid">
+                <!-- JS populated -->
+            </div>
+            <div class="no-results" id="noResults">
+                <h3>No Modules Found</h3>
+                <p>Try adjusting your filters or search term.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="Satya Computers" />
+                    <div class="footer-logo-text"><span>SATYA</span><span>COMPUTERS</span></div>
+                </div>
+                <p class="footer-tagline"><span class="mission-gradient">To provide reliable and affordable computing solutions to students,
+                    professionals, and tech enthusiasts.</span></p>
+                <a href="https://wa.me/918309178589" target="_blank" class="footer-whatsapp">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    WHATSAPP US
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="cart.html">Your Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="products.html">Laptop & Desktop Sales</a></li>
+                    <li><a href="contact.html">Repair & Hardware Upgrades</a></li>
+                    <li><a href="contact.html">Data Recovery & Software</a></li>
+                    <li><a href="contact.html">IT Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div class="footer-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 0115 0z" />
+                    </svg>
+                    <span>27, Satyam Theatre Rd, Kumar Basti, Srinivasa Nagar, Ameerpet, Hyderabad, Telangana 500038,
+                        India.</span>
+                </div>
+                <div class="footer-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                    </svg>
+                    <a href="tel:+918309178589">+91 8309178589</a>
+                </div>
+                <div class="footer-contact-item">
+                    <span style="color:var(--orange);font-size:12px;">●</span>
+                    <a href="https://wa.me/918309178589" target="_blank" class="footer-whatsapp-link">WhatsApp:
+                        +918309178589</a>
+                </div>
+                <a href="contact.html" class="footer-msg-btn">SEND A MESSAGE →</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Satya Computers. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Refund Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="transitions.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satya Computer — Premium 2nd Hand Laptops</title>
+  <meta name="description"
+    content="Satya Computers — Premium refurbished laptops & workstations in Hyderabad. Dell, HP, Lenovo, MacBook at unbeatable prices." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="voices_of_trust.css" />
+  <link rel="stylesheet" href="transitions.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="images/logo.jpg" alt="Satya Computers Logo" />
+        <div class="logo-text"><span>SATYA</span><span>COMPUTERS</span></div>
+      </a>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html" class="nav-link active">
+          <i class="fa-solid fa-house-chimney icon-jump"></i>Home
+        </a>
+        <a href="showcase.html" class="nav-link">
+          <i class="fa-solid fa-star icon-jump"></i>Showcase
+        </a>
+        <a href="products.html" class="nav-link">
+          <i class="fa-solid fa-microchip icon-jump"></i>Products
+        </a>
+        <a href="solutions.html" class="nav-link">
+          <i class="fa-solid fa-gears icon-jump"></i>Solutions
+        </a>
+        <a href="about.html" class="nav-link">
+          <i class="fa-solid fa-users icon-jump"></i>About
+        </a>
+        <a href="contact.html" class="nav-link">
+          <i class="fa-solid fa-envelope icon-jump"></i>Contact
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" title="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+        </button>
+        <a href="cart.html" class="icon-btn" title="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO MODERN SCI SECTION -->
+  <section class="hero-sci" id="hero">
+    <!-- Slow-moving parallax background -->
+    <div class="hero-bg-deep" id="heroBgDeep">
+      <video autoplay loop muted playsinline class="hero-sci-video">
+        <source src="assets/video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+      <div class="hero-parallax-layer" id="parallaxBg">
+        <div class="hero-orb orb-primary"></div>
+        <div class="hero-orb orb-accent"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+    </div>
+
+    <!-- Floating Laptop Icons (behind content) -->
+    <div class="floating-laptops" id="floatingLaptops">
+      <div class="laptop-icon laptop-1" data-speed="0.3">💻</div>
+      <div class="laptop-icon laptop-2" data-speed="0.5">🖥️</div>
+      <div class="laptop-icon laptop-3" data-speed="0.2">💻</div>
+      <div class="laptop-icon laptop-4" data-speed="0.4">🖱️</div>
+      <div class="laptop-icon laptop-5" data-speed="0.35">💻</div>
+      <div class="laptop-icon laptop-6" data-speed="0.25">⌨️</div>
+    </div>
+    
+    <!-- Main Content (moves at normal speed) -->
+    <div class="hero-center-stage">
+      <div class="sci-brand-unit">
+        <div class="hero-sci-content reveal d2">
+          <div class="hero-title-sc hero-title-line1" style="color: #FF8A00;">SATYA</div>
+          <div class="hero-title-sc hero-title-line2">COMPUTER SYSTEMS</div>
+          <div class="hero-subline">PREMIUM 2ND HAND LAPTOPS</div>
+          <div class="hero-sci-btns">
+            <a href="products.html" class="btn-primary"><span>EXPLORE STOCK</span></a>
+            <a href="#products" class="btn-primary"><span>VIEW FEATURED</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+    
+    <div class="scroll-down-hint">
+      <div class="mouse-icon"></div>
+    </div>
+  </section>
+
+  <!-- BRANDS BAR -->
+  <div class="brands-bar">
+    <div class="brands-track">
+      <span>DELL</span><span>HP</span><span>LENOVO</span><span>APPLE</span><span>INTEL CORE</span><span>AMD
+        RYZEN</span><span>NVIDIA RTX</span><span>ASUS</span><span>ACER</span><span>MICROSOFT</span>
+      <!-- duplicate for infinite scroll -->
+      <span>DELL</span><span>HP</span><span>LENOVO</span><span>APPLE</span><span>INTEL CORE</span><span>AMD
+        RYZEN</span><span>NVIDIA RTX</span><span>ASUS</span><span>ACER</span><span>MICROSOFT</span>
+    </div>
+  </div>
+
+  <!-- BRANDS SHOWCASE -->
+  <section class="brands-showcase reveal">
+    <div class="section-inner">
+      <div class="brands-grid-tech">
+        <div class="brand-item">DELL</div>
+        <div class="brand-item">HP</div>
+        <div class="brand-item">LENOVO</div>
+        <div class="brand-item">APPLE</div>
+        <div class="brand-item">ASUS</div>
+        <div class="brand-item">ACER</div>
+        <div class="brand-item">MICROSOFT</div>
+        <div class="brand-item">NVIDIA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS / ELITE WORKSTATIONS -->
+  <section class="featured-products elite-section" id="products">
+    <div class="section-inner">
+      <div class="section-header elite-header reveal">
+        <div class="page-hero-overline">Inventory Highlights</div>
+        <h2 class="section-title"><span style="color: #FF8A00;">ELITE</span> <span>WORKSTATIONS</span></h2>
+        <p class="section-subtitle">Hand-picked premium refurbished laptops — tested, certified, and ready to perform.</p>
+      </div>
+      <div class="elite-track-wrapper">
+        <div class="elite-track" id="featuredGrid">
+          <!-- JS populated -->
+        </div>
+      </div>
+      <div class="elite-browse-cta reveal d3">
+        <div class="elite-cta-line"></div>
+        <a href="products.html" class="browse-all-btn" id="browseAllBtn">
+          <span class="browse-btn-icon">💻</span>
+          <span class="browse-btn-text">BROWSE ALL LAPTOPS</span>
+          <span class="browse-btn-arrow">→</span>
+        </a>
+        <div class="elite-cta-line"></div>
+      </div>
+    </div>
+  </section>
+  
+  <div class="section-divider-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="wave-gradient-1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#FFFFFF; stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#A855F7; stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#FF8A00; stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <path d="M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,80C672,64,768,64,864,80C960,96,1056,128,1152,128C1248,128,1344,96,1392,80L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="url(#wave-gradient-1)"></path>
+    </svg>
+  </div>
+
+
+  <!-- WHY CHOOSE SATYA -->
+  <section class="solutions-section" id="solutions">
+    <div class="section-inner">
+      <div class="section-header center-align reveal">
+        <div class="page-hero-overline">The Satya Advantage</div>
+        <h2 class="section-title"><span style="color: #FF8A00;">WHY</span> <span>SATYA COMPUTER</span></h2>
+        <p class="section-subtitle">Premium quality secondary laptops with enterprise-grade reliability and expert Hyderabad-based support.</p>
+      </div>
+      
+      <div class="solutions-grid">
+        <!-- Col 1 -->
+        <div class="sol-col reveal d1">
+          <div class="sol-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1v1H9V7zm5 0h1v1h-1V7zm-5 4h1v1H9v-1zm5 0h1v1h-1v-1zm-5 4h1v1H9v-1zm5 0h1v1h-1v-1z" />
+            </svg>
+          </div>
+          <h3>CORPORATE SETUP</h3>
+          <p class="sol-desc">End-to-end IT infrastructure upgrades designed for modern workspaces.</p>
+          <ul class="sol-features">
+            <li><span class="check">✓</span> Bulk deployment & provisioning</li>
+            <li><span class="check">✓</span> Enterprise-grade security protocols</li>
+            <li><span class="check">✓</span> On-site installation & networking</li>
+            <li><span class="check">✓</span> Dedicated corporate tech support</li>
+          </ul>
+        </div>
+        
+        <div class="sol-divider"></div>
+
+        <!-- Col 2 -->
+        <div class="sol-col reveal d2">
+          <div class="sol-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 style="color: #FF8A00;">EDUCATION LABS</h3>
+          <p class="sol-desc">High-density smart computing solutions for schools, colleges, and training centers.</p>
+          <ul class="sol-features">
+            <li><span class="check">✓</span> Cost-effective bulk licensing</li>
+            <li><span class="check">✓</span> Robust hardware for student use</li>
+            <li><span class="check">✓</span> Centralized lab management systems</li>
+            <li><span class="check">✓</span> Annual comprehensive maintenance</li>
+          </ul>
+        </div>
+        
+        <div class="sol-divider"></div>
+
+        <!-- Col 3 -->
+        <div class="sol-col reveal d3">
+          <div class="sol-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3>ELITE WORKSTATIONS</h3>
+          <p class="sol-desc">Precision power systems engineered for architects, developers & data scientists.</p>
+          <ul class="sol-features">
+            <li><span class="check">✓</span> High-performance GPUs</li>
+            <li><span class="check">✓</span> Custom RAM & SSD upgrades</li>
+            <li><span class="check">✓</span> Optimized thermal setups</li>
+            <li><span class="check">✓</span> ISV-certified system performance</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="section-cta center-align reveal d4" style="margin-top: 50px;">
+        <a href="about.html" class="btn-primary" style="background: #FF8A00; border-color: #FF8A00;"><span>OUR COMMITMENT →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="wave-gradient-2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#FFFFFF; stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#A855F7; stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#FF8A00; stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <path d="M0,96L60,85.3C120,75,240,53,360,53.3C480,53,600,75,720,85.3C840,96,960,96,1080,85.3C1200,75,1320,53,1380,42.7L1440,32L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z" fill="url(#wave-gradient-2)"></path>
+    </svg>
+  </div>
+
+  <!-- VOICES OF TRUST — Auto-Scrolling Reviews -->
+  <section class="vot-section" id="reviews">
+    <div class="vot-header reveal">
+      <div class="page-hero-overline">Testimonials</div>
+      <h2 class="vot-title"><span>VOICES OF TRUST</span></h2>
+      <p class="vot-subtitle">What our customers say about their Satya Computers experience</p>
+    </div>
+    <div class="vot-track-wrapper">
+      <div class="vot-track" id="votTrack">
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#FF9F1C,#E88900)">AR</div>
+            <div class="vot-meta"><div class="vot-name">Arjun Kumar</div><div class="vot-laptop">Dell Latitude 7400</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Bought a Latitude 7400 — it looks brand new! The performance is amazing for my coding projects. Best decision I made."</p>
+          <div class="vot-tag">Software Developer</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#0066FF,#0044CC)">SR</div>
+            <div class="vot-meta"><div class="vot-name">Sneha Reddy</div><div class="vot-laptop">HP EliteBook 840 G6</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"The best place in Ameerpet for genuine refurbished laptops. Very professional team, transparent pricing, and top-notch quality."</p>
+          <div class="vot-tag">MBA Student</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">VS</div>
+            <div class="vot-meta"><div class="vot-name">Vikram Singh</div><div class="vot-laptop">Lenovo ThinkPad X1</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Great support after sale. They upgraded my RAM on-site in minutes. Incredible service — I'll always come back here."</p>
+          <div class="vot-tag">IT Consultant</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#3B82F6,#2563EB)">PM</div>
+            <div class="vot-meta"><div class="vot-name">Priya Mehta</div><div class="vot-laptop">MacBook Pro 2018</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Got a MacBook Pro at half the market price. Thoroughly tested and perfectly clean. Satya Computers is truly trustworthy!"</p>
+          <div class="vot-tag">Graphic Designer</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#FF8A00,#E67C00)">RK</div>
+            <div class="vot-meta"><div class="vot-name">Ravi Kiran</div><div class="vot-laptop">Dell Precision 5530</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Needed a powerful machine for ML work. Got a Dell Precision with NVIDIA GPU at an unbelievable price. Exceptional value!"</p>
+          <div class="vot-tag">Data Scientist</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">NP</div>
+            <div class="vot-meta"><div class="vot-name">Nisha Patel</div><div class="vot-laptop">HP EliteBook 640 G9</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Ordered 25 laptops for our team. Satya delivered all configured and ready in 2 days. Incredible corporate support!"</p>
+          <div class="vot-tag">HR Manager</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#00C2FF,#3B82F6)">SK</div>
+            <div class="vot-meta"><div class="vot-name">Sai Karthik</div><div class="vot-laptop">Lenovo ThinkPad T480</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Perfect laptop for college. The ThinkPad T480 handles all my engineering software without a hiccup. Highly recommended!"</p>
+          <div class="vot-tag">Engineering Student</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#FFAE4D,#FF8A00)">AM</div>
+            <div class="vot-meta"><div class="vot-name">Ananya Mishra</div><div class="vot-laptop">Dell Latitude 5490</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"I was skeptical about refurbished laptops, but Satya changed my mind completely. Premium quality, unbeatable price."</p>
+          <div class="vot-tag">Content Creator</div>
+        </div>
+        <!-- Seamless duplicate set -->
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#FF9F1C,#E88900)">AR</div>
+            <div class="vot-meta"><div class="vot-name">Arjun Kumar</div><div class="vot-laptop">Dell Latitude 7400</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Bought a Latitude 7400 — it looks brand new! The performance is amazing for my coding projects. Best decision I made."</p>
+          <div class="vot-tag">Software Developer</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#0066FF,#0044CC)">SR</div>
+            <div class="vot-meta"><div class="vot-name">Sneha Reddy</div><div class="vot-laptop">HP EliteBook 840 G6</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"The best place in Ameerpet for genuine refurbished laptops. Very professional team, transparent pricing, top-notch quality."</p>
+          <div class="vot-tag">MBA Student</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">VS</div>
+            <div class="vot-meta"><div class="vot-name">Vikram Singh</div><div class="vot-laptop">Lenovo ThinkPad X1</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Great support after sale. They upgraded my RAM on-site in minutes. Incredible service — I'll always come back here."</p>
+          <div class="vot-tag">IT Consultant</div>
+        </div>
+        <div class="vot-card">
+          <div class="vot-card-top">
+            <div class="vot-avatar" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">PM</div>
+            <div class="vot-meta"><div class="vot-name">Priya Mehta</div><div class="vot-laptop">MacBook Pro 2018</div></div>
+          </div>
+          <div class="vot-stars">★★★★★</div>
+          <p class="vot-text">"Got a MacBook Pro at half the market price. Thoroughly tested and perfectly clean. Satya Computers is truly trustworthy!"</p>
+          <div class="vot-tag">Graphic Designer</div>
+        </div>
+      </div>
+      <div class="vot-fade-left"></div>
+      <div class="vot-fade-right"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES STRIP -->
+  <section class="services-strip">
+    <div class="services-strip-inner">
+      <div class="service-item reveal d1">
+        <div class="service-icon">🔧</div>
+        <div>
+          <h4>Repair & Hardware Upgrades</h4>
+          <p>Expert servicing on all brands</p>
+        </div>
+      </div>
+      <div class="service-divider"></div>
+      <div class="service-item reveal d2">
+        <div class="service-icon">💾</div>
+        <div>
+          <h4>Data Recovery & Software</h4>
+          <p>Recover what matters most</p>
+        </div>
+      </div>
+      <div class="service-divider"></div>
+      <div class="service-item reveal d3">
+        <div class="service-icon">🛡️</div>
+        <div>
+          <h4>IT Support</h4>
+          <p>Onsite & remote support</p>
+        </div>
+      </div>
+      <div class="service-divider"></div>
+      <div class="service-item reveal d4">
+        <div class="service-icon">🚀</div>
+        <div>
+          <h4>Laptop & Desktop Sales</h4>
+          <p>500+ units ready to ship</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION SECTION -->
+  <section class="mission-section" id="mission">
+    <div class="mission-inner">
+      <div class="mission-bg-text">MISSION</div>
+      <div class="mission-content reveal">
+        <div class="page-hero-overline">Our Purpose</div>
+        <blockquote class="mission-quote">
+          "<span class="mission-gradient">To provide reliable and affordable computing solutions to students, professionals, and tech enthusiasts.</span>"
+        </blockquote>
+        <p class="mission-sub">Located in the heart of Hyderabad, we've been the trusted name for premium refurbished
+          hardware since day one.</p>
+        <a href="about.html" class="btn-outline" style="color: #FF8A00; border-color: #FF8A00;">ABOUT SATYA COMPUTERS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION — Premium Card Layout -->
+  <section class="contact-strip-v2">
+    <div class="section-inner">
+      <div class="contact-card reveal">
+        <div class="contact-card-content">
+          <div class="page-hero-overline">Get In Touch</div>
+          <h2 class="contact-card-title">CONTACT US</h2>
+          <p class="contact-card-subtitle">READY TO POWER YOUR BUSINESS?</p>
+          <p class="contact-card-desc">Visit our store or message us today for premium hardware solutions and expert technical support. Same-day service available across Hyderabad.</p>
+          
+          <div class="contact-card-actions">
+            <a href="contact.html" class="btn-purple-solid" style="background: #FF8A00; border-color: #FF8A00; box-shadow: 0 8px 24px rgba(255, 138, 0, 0.3);">CONTACT US</a>
+            <a href="https://wa.me/918309178589" target="_blank" class="btn-contact-outline">WHATSAPP US</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="images/logo.jpg" alt="Satya Computers" />
+          <div class="footer-logo-text"><span style="color: #FF8A00;">SATYA</span><span>COMPUTERS</span></div>
+        </div>
+        <p class="footer-tagline"><span class="mission-gradient">To provide reliable and affordable computing solutions to students, professionals, and
+          tech enthusiasts.</span></p>
+        <a href="https://wa.me/918309178589" target="_blank" class="footer-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          WHATSAPP US
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="products.html">Laptop & Desktop Sales</a></li>
+          <li><a href="contact.html">Repair & Hardware Upgrades</a></li>
+          <li><a href="contact.html">Data Recovery & Software</a></li>
+          <li><a href="contact.html">IT Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 0115 0z" />
+          </svg>
+          <span>27, Satyam Theatre Rd, Kumar Basti, Srinivasa Nagar, Ameerpet, Hyderabad, Telangana 500038,
+            India.</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <a href="mailto:support@satyacomputers.topiko.com">support@satyacomputers.topiko.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <a href="tel:+918309178589">+91 8309178589</a>
+        </div>
+        <div class="footer-contact-item">
+          <span style="color:var(--orange);font-size:12px;">●</span>
+          <a href="https://wa.me/918309178589" target="_blank" class="footer-whatsapp-link">WhatsApp: +918309178589</a>
+        </div>
+        <a href="contact.html" class="footer-msg-btn">SEND A MESSAGE →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Satya Computers. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="main.js"></script>
+  <script src="home.js"></script>
+  <script src="particles.js"></script>
+  <script src="transitions.js"></script>
+
+  <script>
+    /* ── Hero Parallax: background moves slow, icons drift with mouse ── */
+    const heroBg    = document.getElementById('heroBgDeep');
+    const laptopIcons = document.querySelectorAll('.laptop-icon');
+
+    // Scroll: background drifts at 30% scroll speed
+    window.addEventListener('scroll', () => {
+      const sy = window.pageYOffset;
+      if (heroBg) heroBg.style.transform = `translateY(${sy * 0.3}px)`;
+    }, { passive: true });
+
+    // Mouse move: each laptop icon shifts by its own depth factor
+    document.addEventListener('mousemove', (e) => {
+      const cx = window.innerWidth  / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx;   // -1 to 1
+      const dy = (e.clientY - cy) / cy;   // -1 to 1
+
+      laptopIcons.forEach(icon => {
+        const speed = parseFloat(icon.dataset.speed || 0.3);
+        const mx = dx * 28 * speed;
+        const my = dy * 18 * speed;
+        icon.style.transition = 'transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94)';
+        // Keep the float+rotate animation via CSS, add offset via custom property
+        icon.style.setProperty('--mx', `${mx}px`);
+        icon.style.setProperty('--my', `${my}px`);
+        icon.style.marginLeft = `${mx}px`;
+        icon.style.marginTop  = `${my}px`;
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

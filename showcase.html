@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Showcase — Satya Computers</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="transitions.css" />
+    <style>
+        /* ── Showcase Page Specific Styles ────────────────────────── */
+        body {
+            background: #0f081d; /* Deep premium purple */
+            overflow-x: hidden;
+        }
+
+        .showcase-hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        .showcase-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(60px, 12vw, 160px);
+            font-weight: 900;
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .showcase-hero h1 span {
+            display: block;
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .showcase-hero p {
+            font-size: 18px;
+            max-width: 600px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        /* Anti-Gravity Floating Background Elements */
+        .showcase-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            border: 1px solid rgba(255, 138, 0, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: orbit-spin var(--dur) linear infinite;
+        }
+
+        @keyframes orbit-spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Marquee Rows */
+        .marquee-section {
+            position: relative;
+            z-index: 20;
+            padding: 100px 0;
+            background: linear-gradient(to bottom, rgba(15,8,29,0), rgba(15,8,29,1) 15%, rgba(15,8,29,1) 85%, rgba(15,8,29,0));
+        }
+
+        .marquee-row {
+            display: flex;
+            width: max-content;
+            gap: 30px;
+            padding: 20px 0;
+            animation: marquee-scroll var(--dur) linear infinite;
+        }
+
+        .marquee-row.reverse {
+            animation-direction: reverse;
+        }
+
+        @keyframes marquee-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-50% - 15px)); }
+        }
+
+        /* Spotlight effect */
+        .spotlight {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 138, 0, 0.08) 0%, rgba(15, 8, 29, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        .showcase-card {
+            width: 320px;
+            background: rgba(26, 11, 46, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            transition: transform 0.1s linear, border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: card-float var(--float-dur) ease-in-out infinite alternate;
+            animation-delay: var(--float-delay);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .marquee-section:hover .marquee-row {
+            animation-play-state: paused;
+        }
+
+        .showcase-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(255, 138, 0, 0.2);
+            animation-play-state: paused;
+            z-index: 100;
+        }
+
+        .card-inner {
+            transform: translateZ(20px);
+        }
+
+        .card-img-wrapper {
+            height: 200px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .showcase-card:hover .card-img-wrapper img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: #000;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.1em;
+        }
+
+        .card-info h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .card-info p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-price {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .card-btn {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card-btn:hover {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        /* ── Floating Tech Particles ────────────────────────────── */
+        .tech-particle {
+            position: absolute;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            pointer-events: none;
+            animation: particle-rise var(--dur) linear infinite;
+        }
+
+        @keyframes particle-rise {
+            from { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.2; }
+            80% { opacity: 0.2; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .showcase-hero h1 { font-size: 70px; }
+            .showcase-card { width: 280px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="spotlight" id="spotlight"></div>
+    <div class="showcase-bg" id="showcaseBg">
+        <!-- JS populated rings and particles -->
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="index.html" class="site-logo">
+                <img src="images/logo.jpg" alt="Satya Computers Logo" />
+                <div class="logo-text"><span>SATYA</span><span>COMPUTERS</span></div>
+            </a>
+            <nav class="site-nav" id="siteNav">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house-chimney icon-jump"></i>Home</a>
+                <a href="products.html" class="nav-link"><i class="fa-solid fa-microchip icon-jump"></i>Products</a>
+                <a href="solutions.html" class="nav-link"><i class="fa-solid fa-gears icon-jump"></i>Solutions</a>
+                <a href="about.html" class="nav-link"><i class="fa-solid fa-users icon-jump"></i>About</a>
+                <a href="contact.html" class="nav-link"><i class="fa-solid fa-envelope icon-jump"></i>Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="icon-btn" title="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="showcase-hero">
+            <div class="page-hero-overline">Exclusive Inventory</div>
+            <h1>PREMIUM <span>INVENTORY</span></h1>
+            <p>Experience our state-of-the-art workstations in a living showcase. High performance, zero gravity pricing.</p>
+            <div style="margin-top: 40px;">
+                <a href="products.html" class="btn-primary"><span>VIEW ALL PRODUCTS</span></a>
+            </div>
+        </section>
+
+        <section class="marquee-section">
+            <div class="marquee-row" id="marqueeRow1" style="--dur: 40s">
+                <!-- JS populated -->
+            </div>
+            <div class="marquee-row reverse" id="marqueeRow2" style="--dur: 50s">
+                <!-- JS populated -->
+            </div>
+            <div class="marquee-row" id="marqueeRow3" style="--dur: 45s">
+                <!-- JS populated -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="Satya Computers" />
+                    <div class="footer-logo-text"><span>SATYA</span><span>COMPUTERS</span></div>
+                </div>
+                <p class="footer-tagline"><span class="mission-gradient">To provide reliable and affordable computing solutions.</span></p>
+                <a href="https://wa.me/918309178589" target="_blank" class="footer-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> WHATSAPP US
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Satya Computers. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="main.js"></script>
+    <script src="transitions.js"></script>
+    <script>
+        // showcase.js logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const products = window.PRODUCTS || [];
+            if (products.length === 0) return;
+
+            const row1 = document.getElementById('marqueeRow1');
+            const row2 = document.getElementById('marqueeRow2');
+            const row3 = document.getElementById('marqueeRow3');
+
+            function createCard(p, i) {
+                const card = document.createElement('div');
+                card.className = 'showcase-card';
+                card.style.setProperty('--float-dur', (5 + Math.random() * 3) + 's');
+                card.style.setProperty('--float-delay', (Math.random() * -5) + 's');
+                
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-tag">${p.brand}</div>
+                        <div class="card-img-wrapper">
+                            <img src="${p.img}" alt="${p.name}" onerror="this.src='images/laptop1.png'">
+                        </div>
+                        <div class="card-info">
+                            <h3>${p.name}</h3>
+                            <p>${p.specs.substring(0, 60)}...</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-price">₹${p.price.toLocaleString('en-IN')}</div>
+                            <button class="card-btn" onclick="event.stopPropagation(); window.addToCart(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // Interactive Tilt
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (centerY - y) / 10;
+                    const rotateY = (x - centerX) / 10;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+
+                return card;
+            }
+
+            // Fill rows with duplicated items for seamless loop
+            const duplicated = [...products, ...products];
+            
+            duplicated.slice(0, 16).forEach((p, i) => row1.appendChild(createCard(p, i)));
+            duplicated.slice(8, 24).forEach((p, i) => row2.appendChild(createCard(p, i)));
+            duplicated.slice(16, 32).forEach((p, i) => row3.appendChild(createCard(p, i)));
+
+            // Background Decor
+            const bg = document.getElementById('showcaseBg');
+            for(let i=0; i<5; i++) {
+                const ring = document.createElement('div');
+                ring.className = 'orbit-ring';
+                const size = 300 + (i * 200);
+                ring.style.width = size + 'px';
+                ring.style.height = size + 'px';
+                ring.style.setProperty('--dur', (20 + (i * 10)) + 's');
+                bg.appendChild(ring);
+            }
+
+            // Tech Particles
+            const codes = ['010101', 'INTEL', 'CORE i7', 'SSD', 'RAM', 'GPU', 'NVIDIA', 'APPLE', 'M2'];
+            for(let i=0; i<20; i++) {
+                const p = document.createElement('div');
+                p.className = 'tech-particle';
+                p.textContent = codes[Math.floor(Math.random() * codes.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.setProperty('--dur', (10 + Math.random() * 20) + 's');
+                p.style.animationDelay = (Math.random() * -20) + 's';
+                bg.appendChild(p);
+            }
+
+            // Spotlight Follow
+            const spotlight = document.getElementById('spotlight');
+            window.addEventListener('mousemove', (e) => {
+                spotlight.style.left = e.clientX + 'px';
+                spotlight.style.top = e.clientY + 'px';
+            });
+        });
+    </script>
+</body>
+
+</html>

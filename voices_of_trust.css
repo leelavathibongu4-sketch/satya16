@@ -1,0 +1,233 @@
+/* ============================================================
+   VOICES OF TRUST — Auto-Scrolling Testimonials Section
+   ============================================================ */
+
+/* ── Section Container ──────────────────────────────────────── */
+.vot-section {
+    padding: 100px 0 80px;
+    background: var(--bg-section);
+    overflow: hidden;
+    position: relative;
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.vot-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247,0.3), transparent);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.vot-header {
+    text-align: center;
+    padding: 0 40px;
+    margin-bottom: 60px;
+}
+
+.vot-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: var(--navy, #1E3A8A);
+    margin: 8px 0 16px;
+}
+
+.vot-title span {
+    color: var(--primary);
+}
+
+.vot-subtitle {
+    font-size: 16px;
+    color: var(--gray-600);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ── Scrolling Track Wrapper ────────────────────────────────── */
+.vot-track-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.vot-track-wrapper:active {
+    cursor: grabbing;
+}
+
+.vot-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: vot-scroll 45s linear infinite;
+    padding: 20px 12px 40px; /* bottom padding for hover lift */
+}
+
+.vot-track-wrapper:hover .vot-track {
+    animation-play-state: paused;
+}
+
+@keyframes vot-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ── Individual Card ────────────────────────────────────────── */
+.vot-card {
+    background: var(--bg-card);
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    width: 320px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 24px rgba(0, 51, 102, 0.06), 0 1px 4px rgba(0,0,0,0.04);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.vot-card::before {
+    content: '"';
+    font-family: Georgia, serif;
+    font-size: 100px;
+    color: rgba(168, 85, 247,0.06);
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.vot-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 51, 102, 0.12), 0 8px 20px rgba(168, 85, 247,0.08);
+    border-color: rgba(168, 85, 247,0.2);
+}
+
+/* ── Card Top: Avatar + Name ────────────────────────────────── */
+.vot-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.vot-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 15px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.vot-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.vot-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy, #1E3A8A);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.vot-laptop {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+/* ── Stars ──────────────────────────────────────────────────── */
+.vot-stars {
+    font-size: 18px;
+    color: var(--primary);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(168, 85, 247,0.3);
+}
+
+/* ── Review Text ─────────────────────────────────────────────── */
+.vot-text {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+/* ── Role Tag ────────────────────────────────────────────────── */
+.vot-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    background: rgba(168, 85, 247,0.08);
+    border: 1px solid rgba(168, 85, 247,0.15);
+    border-radius: 50px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    text-transform: uppercase;
+}
+
+/* ── Fade Edge Gradients ─────────────────────────────────────── */
+.vot-fade-left,
+.vot-fade-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    pointer-events: none;
+    z-index: 10;
+}
+.vot-fade-left {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-section), transparent);
+}
+.vot-fade-right {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-section), transparent);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .vot-section {
+        padding: 60px 0 50px;
+    }
+    .vot-header {
+        padding: 0 24px;
+        margin-bottom: 40px;
+    }
+    .vot-card {
+        width: 270px;
+        padding: 22px;
+    }
+    .vot-fade-left,
+    .vot-fade-right {
+        width: 60px;
+    }
+}

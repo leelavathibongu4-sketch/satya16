@@ -1,0 +1,128 @@
+/* ============================================================
+   SATYA COMPUTERS — Paper-Cut Swirl Transition CSS
+   ============================================================ */
+
+.ag-transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    visibility: hidden;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ag-transition-overlay.active {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ── Blur Background ── */
+.ag-blur-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 5, 20, 0);
+    backdrop-filter: blur(0px);
+    transition: all 1s ease;
+    z-index: 1;
+}
+
+.ag-transition-overlay.active .ag-blur-bg {
+    background: rgba(10, 5, 20, 0.4);
+    backdrop-filter: blur(25px);
+}
+
+/* ── Paper-Cut Wave Container ── */
+.ag-swirl-container {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Start from right */
+    transform: translateX(100%); /* Start completely off-screen to the right */
+    transition: transform 10s cubic-bezier(0.33, 1, 0.68, 1); /* Long 10s smooth sweep */
+}
+
+.ag-transition-overlay.active .ag-swirl-container {
+    transform: translateX(-100%); /* Sweep all the way to the left */
+}
+
+/* ── Paper-Cut Layers ── */
+.swirl-layer {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    mask-size: cover;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: cover;
+    -webkit-mask-repeat: no-repeat;
+    box-shadow: 0 0 50px rgba(0,0,0,0.3);
+    will-change: transform;
+}
+
+/* Layer 1: Deep Purple Base */
+.layer-1 {
+    background: linear-gradient(135deg, #1A0B2E, #2D1B4E);
+    z-index: 1;
+    width: 150vw;
+    height: 100vh;
+}
+
+/* Layer 2: Vibrant Purple Wave */
+.layer-2 {
+    background: linear-gradient(135deg, #A855F7, #7C3AED);
+    z-index: 2;
+    width: 130vw;
+    height: 100vh;
+    box-shadow: -30px 0 60px rgba(0,0,0,0.5);
+}
+
+/* Layer 3: Vibrant Orange Wave */
+.layer-3 {
+    background: linear-gradient(135deg, #FF8A00, #FF3D00);
+    z-index: 3;
+    width: 110vw;
+    height: 100vh;
+    box-shadow: -40px 0 80px rgba(0,0,0,0.6);
+}
+
+/* Layer 4: Light Gray Accent */
+.layer-4 {
+    background: #E2E8F0;
+    z-index: 4;
+    width: 40vw; /* Side layer as requested */
+    right: 0;
+    transform: rotate(-5deg);
+    box-shadow: -30px 0 50px rgba(0,0,0,0.3);
+}
+
+/* ── Fluid Organic Curve Masks (using SVGs) ── */
+/* Note: Masks will be applied via CSS or Inline SVG in JS */
+
+/* ── Loading Text ── */
+.ag-loading-text {
+    position: absolute;
+    z-index: 100;
+    color: white;
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease 2s; /* Appear after swirl starts */
+}
+
+.ag-transition-overlay.active .ag-loading-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ag-transition-overlay.exiting .ag-swirl-container {
+    transform: translateX(-200%); /* Fast exit to the far left */
+    transition: transform 1s ease-in;
+}
